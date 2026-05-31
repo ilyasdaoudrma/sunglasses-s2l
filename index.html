@@ -26,9 +26,7 @@
       <li><a href="#faq" data-magnetic="0.3">FAQ</a></li>
     </ul>
     <div class="nav-cta">
-      <button class="cart-btn" id="cartBtn" data-magnetic="0.3"><span class="lbl">Cart</span>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
+      <a href="#collection" class="nav-link-cta" data-magnetic="0.3">View collection</a>
       <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -41,23 +39,36 @@
   <a href="#faq">FAQ</a>
 </div>
 
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="hero-bg" data-parallax="hero"><img src="/s2l-assets/hero.jpg" alt="Model wearing Sunglasses S2L in golden-hour light" /></div>
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <span class="eyebrow reveal">Sunglasses S2L · Est. 2026</span>
-      <h1 class="split">See the world in a <em>finer</em> light.</h1>
-      <p class="reveal">Handcrafted Italian-acetate frames with polarized UV400 lenses. Designed to be lived in — from city mornings to golden-hour coastlines.</p>
-      <div class="hero-actions reveal">
-        <a href="#collection" class="btn btn-primary" data-magnetic="0.4">Shop the collection
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="#craft" class="btn btn-ghost" data-magnetic="0.4">Discover the craft</a>
-      </div>
+<!-- CINEMATIC INTRO — scroll dives into one lens, opens onto a lifestyle scene -->
+<section class="intro" id="top">
+  <div class="intro-stage">
+    <!-- the world revealed through the lens (grows from the eye) -->
+    <div class="intro-portal" id="introPortal" aria-hidden="true">
+      <img src="/s2l-assets/lifestyle.jpg" alt="" />
+      <div class="intro-portal-tint"></div>
     </div>
+
+    <!-- the realistic sunglasses photo, rendered as a real 3D mesh we dive into -->
+    <div class="intro-3d" id="hero3d" aria-hidden="true"></div>
+
+    <!-- opening title, sits over the glasses, lifts away as we dive in -->
+    <div class="intro-copy" id="introCopy">
+      <span class="eyebrow">Sunglasses S2L · Est. 2026</span>
+      <h1>See the world<br/>in a <em>finer</em> light.</h1>
+    </div>
+
+    <!-- copy revealed inside the scene at the end of the dive -->
+    <div class="intro-reveal" id="introReveal">
+      <span class="eyebrow">Polarized · UV400</span>
+      <h2>Look through<br/>a <em>finer</em> lens.</h2>
+      <p>Handcrafted Italian-acetate frames that tame harsh light without dimming the moment. This is the view they were built for.</p>
+      <a href="#collection" class="btn btn-gold" data-magnetic="0.4">View the collection
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="scroll-cue" id="scrollCue"><span>Scroll to enter</span><span class="line"></span></div>
   </div>
-  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
 </section>
 
 <!-- MARQUEE -->
@@ -85,9 +96,9 @@
           </div>
           <h3 class="reveal">The Noir</h3>
           <p class="card-sub reveal">Matte black · square silhouette</p>
+          <p class="card-desc reveal">A timeless square frame cut from matte black Italian acetate — sharp, versatile and made to be worn every day.</p>
           <div class="card-row reveal">
             <span class="price">$129 <small>$159</small></span>
-            <button class="add" data-name="The Noir" data-magnetic="0.3">Add to cart</button>
           </div>
         </div>
       </article>
@@ -100,9 +111,9 @@
           </div>
           <h3 class="reveal">The Amber</h3>
           <p class="card-sub reveal">Tortoiseshell · gold hinges</p>
+          <p class="card-desc reveal">Warm tortoiseshell acetate with gold hinges and a softened round shape — a relaxed, classic look that flatters most faces.</p>
           <div class="card-row reveal">
             <span class="price">$139 <small>$169</small></span>
-            <button class="add" data-name="The Amber" data-magnetic="0.3">Add to cart</button>
           </div>
         </div>
       </article>
@@ -115,9 +126,9 @@
           </div>
           <h3 class="reveal">The Aurum</h3>
           <p class="card-sub reveal">Gold metal · gradient lens</p>
+          <p class="card-desc reveal">A lightweight gold-metal aviator with a sunset gradient lens — a statement pair for golden-hour moments.</p>
           <div class="card-row reveal">
             <span class="price">$149 <small>$189</small></span>
-            <button class="add" data-name="The Aurum" data-magnetic="0.3">Add to cart</button>
           </div>
         </div>
       </article>
@@ -132,7 +143,7 @@
     <span class="eyebrow reveal">Made for golden hours</span>
     <h2 class="split light">Light, tamed.<br/>Style, unleashed.</h2>
     <p class="reveal">Our polarized lenses cut glare without dimming the moment — so every coastline, terrace and city street looks exactly the way it should.</p>
-    <a href="#collection" class="btn btn-gold reveal" data-magnetic="0.4">Find your pair</a>
+    <a href="#collection" class="btn btn-gold reveal" data-magnetic="0.4">See the collection</a>
   </div>
 </section>
 
@@ -234,9 +245,9 @@
   <div class="wrap">
     <div class="cta">
       <div class="cta-inner">
-        <h2 class="split light">Your next favourite <em>pair</em> awaits.</h2>
-        <p class="reveal">Free worldwide shipping, 30-day returns and a 2-year warranty on every order. Treat your eyes.</p>
-        <a href="#collection" class="btn btn-gold reveal" data-magnetic="0.4">Shop Sunglasses S2L
+        <h2 class="split light">Your next favourite <em>pair</em>.</h2>
+        <p class="reveal">Handcrafted frames, polarized UV400 lenses and a 2-year warranty — eyewear designed to be noticed and lived in.</p>
+        <a href="#collection" class="btn btn-gold reveal" data-magnetic="0.4">Explore the collection
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>

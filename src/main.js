@@ -1,8 +1,10 @@
 import './style.css';
 import Lenis from 'lenis';
 import { animate, scroll, stagger } from 'motion';
+import { initHero3D } from './hero3d.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const noMotion = reduce;   // alias — heavy effects (parallax, magnetic, cursor) check this
 const fine = matchMedia('(pointer: fine)').matches;
 const EASE = [0.16, 1, 0.3, 1];          // expo-out, the "luxury" curve
 const EASE_IO = [0.65, 0, 0.35, 1];
@@ -107,6 +109,64 @@ if (reduce) {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Cinematic intro — scroll zooms into one lens of the (real) glasses, */
+/*  then the lifestyle scene grows out of the eye and copy reveals.     */
+/*  Everything is mapped from scroll progress, so it fully reverses.    */
+/* ------------------------------------------------------------------ */
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const map = (v, a, b) => clamp01((v - a) / (b - a));   // remap [a,b] → [0,1]
+
+// camera dives into the right lens, so the lens ends up centred on screen →
+// the portal grows from screen centre
+const FOCAL_X = 50, FOCAL_Y = 48;
+
+const intro    = document.querySelector('.intro');
+const mount    = document.getElementById('hero3d');
+const portal   = document.getElementById('introPortal');
+const copy     = document.getElementById('introCopy');
+const reveal   = document.getElementById('introReveal');
+const cue      = document.getElementById('scrollCue');
+
+const hero3d = mount && initHero3D({ mount, src: '/s2l-assets/hero-glasses.png', reduce });
+window.__hero3d = hero3d;
+
+if (intro && hero3d) {
+  portal.style.clipPath = `circle(0% at ${FOCAL_X}% ${FOCAL_Y}%)`;
+
+  if (reduce) {
+    // static, accessible fallback — no scroll choreography
+    intro.style.height = '100vh';
+  } else {
+    const drive = (p) => {
+      // DIVE: real 3D camera flies into the right lens of the textured mesh
+      hero3d.setDive(p);
+      mount.style.opacity = String(1 - map(p, 0.82, 0.96));
+
+      // opening title lifts and fades as we push past it
+      const out = map(p, 0, 0.26);
+      copy.style.opacity = String(1 - out);
+      copy.style.transform = `translateY(${-out * 70}px) scale(${1 + out * 0.4})`;
+
+      // scroll cue fades immediately
+      cue.style.opacity = String(1 - map(p, 0.02, 0.1));
+
+      // the lens "opens": lifestyle scene grows from the eye
+      const portalT = map(p, 0.4, 1);
+      portal.style.opacity = String(map(p, 0.4, 0.54));
+      portal.style.clipPath = `circle(${portalT * 175}% at ${FOCAL_X}% ${FOCAL_Y}%)`;
+
+      // copy reveals inside the scene
+      const rt = map(p, 0.8, 1);
+      reveal.style.opacity = String(rt);
+      reveal.style.transform = `translate(-50%, calc(-44% + ${(1 - rt) * 46}px))`;
+      reveal.classList.toggle('live', rt > 0.9);
+    };
+    drive(0);
+    scroll(drive, { target: intro, offset: ['start start', 'end end'] });
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /*  Parallax (scroll-linked)                                           */
 /* ------------------------------------------------------------------ */
 if (!reduce) {
@@ -196,19 +256,6 @@ document.querySelectorAll('.faq button').forEach((btn) => {
       o.classList.remove('open'); o.querySelector('.a').style.maxHeight = null;
     });
     if (!open) { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
-  });
-});
-
-let count = 0;
-const cc = document.getElementById('cartCount');
-document.querySelectorAll('.add').forEach((b) => {
-  b.addEventListener('click', (e) => {
-    e.stopPropagation();
-    count++; cc.textContent = count;
-    const orig = b.textContent;
-    b.textContent = 'Added ✓'; b.classList.add('added');
-    setTimeout(() => { b.textContent = orig; b.classList.remove('added'); }, 1400);
-    if (!reduce) animate('#cartBtn', { scale: [1, 1.14, 1] }, { duration: 0.4, ease: EASE });
   });
 });
 
