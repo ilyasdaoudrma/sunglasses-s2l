@@ -79,59 +79,49 @@
   </div>
 </div>
 
-<!-- COLLECTION -->
-<section class="pad" id="collection">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow reveal">The Collection</span>
-      <h2 class="split">Three frames.<br/>One obsession.</h2>
-      <p class="reveal">Each silhouette is cut from a single block of premium acetate, polished by hand, and fitted with our signature polarized lenses.</p>
+<!-- COLLECTION — pinned coverflow carousel -->
+<section class="coll" id="collection">
+  <div class="coll-stage" id="collStage">
+    <span class="coll-eyebrow eyebrow">The Collection</span>
+    <span class="coll-ghost" id="collGhost" aria-hidden="true">NOIR</span>
+
+    <div class="coll-carousel" id="collCarousel">
+      <figure class="coll-fig" data-i="0">
+        <span class="coll-badge">Bestseller</span>
+        <img src="/s2l-assets/product-black.jpg" alt="The Noir — matte black acetate sunglasses" draggable="false" />
+      </figure>
+      <figure class="coll-fig" data-i="1">
+        <span class="coll-badge">New</span>
+        <img src="/s2l-assets/product-tortoise.jpg" alt="The Amber — tortoiseshell acetate sunglasses" draggable="false" />
+      </figure>
+      <figure class="coll-fig" data-i="2">
+        <span class="coll-badge">Limited</span>
+        <img src="/s2l-assets/product-gold.jpg" alt="The Aurum — gold aviator sunglasses" draggable="false" />
+      </figure>
     </div>
-    <div class="grid-3">
-      <article class="card" data-cursor="View">
-        <div class="card-img unmask"><span class="badge">Bestseller</span><img src="/s2l-assets/product-black.jpg" alt="The Noir — matte black acetate sunglasses" /></div>
-        <div class="card-body">
-          <div class="stars reveal" aria-label="5 out of 5 stars">
-            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          </div>
-          <h3 class="reveal">The Noir</h3>
-          <p class="card-sub reveal">Matte black · square silhouette</p>
-          <p class="card-desc reveal">A timeless square frame cut from matte black Italian acetate — sharp, versatile and made to be worn every day.</p>
-          <div class="card-row reveal">
-            <span class="price">$129 <small>$159</small></span>
-          </div>
-        </div>
-      </article>
 
-      <article class="card" data-cursor="View">
-        <div class="card-img unmask"><span class="badge">New</span><img src="/s2l-assets/product-tortoise.jpg" alt="The Amber — tortoiseshell acetate sunglasses" /></div>
-        <div class="card-body">
-          <div class="stars reveal" aria-label="5 out of 5 stars">
-            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          </div>
-          <h3 class="reveal">The Amber</h3>
-          <p class="card-sub reveal">Tortoiseshell · gold hinges</p>
-          <p class="card-desc reveal">Warm tortoiseshell acetate with gold hinges and a softened round shape — a relaxed, classic look that flatters most faces.</p>
-          <div class="card-row reveal">
-            <span class="price">$139 <small>$169</small></span>
-          </div>
-        </div>
-      </article>
+    <div class="coll-veil" aria-hidden="true"></div>
 
-      <article class="card" data-cursor="View">
-        <div class="card-img unmask"><span class="badge">Limited</span><img src="/s2l-assets/product-gold.jpg" alt="The Aurum — gold aviator sunglasses" /></div>
-        <div class="card-body">
-          <div class="stars reveal" aria-label="5 out of 5 stars">
-            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          </div>
-          <h3 class="reveal">The Aurum</h3>
-          <p class="card-sub reveal">Gold metal · gradient lens</p>
-          <p class="card-desc reveal">A lightweight gold-metal aviator with a sunset gradient lens — a statement pair for golden-hour moments.</p>
-          <div class="card-row reveal">
-            <span class="price">$149 <small>$189</small></span>
-          </div>
-        </div>
-      </article>
+    <div class="coll-info" id="collInfo">
+      <div class="stars" aria-label="5 out of 5 stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+      </div>
+      <h3 id="collName">The Noir</h3>
+      <p class="coll-spec" id="collSpec">Matte black · square silhouette</p>
+      <p class="coll-desc" id="collDesc">A timeless square frame cut from matte black Italian acetate — sharp, versatile and made to be worn every day.</p>
+      <span class="price" id="collPrice">$129 <small>$159</small></span>
+    </div>
+
+    <div class="coll-nav">
+      <span class="coll-count"><b id="collCount">01</b> / 03</span>
+      <div class="coll-arrows">
+        <button class="coll-arrow" id="collPrev" aria-label="Previous frame">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="coll-arrow" id="collNext" aria-label="Next frame">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 </section>

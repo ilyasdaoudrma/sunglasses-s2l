@@ -167,6 +167,81 @@ if (intro && hero3d) {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Collection coverflow — pinned scroll cycles through the products    */
+/* ------------------------------------------------------------------ */
+const PRODUCTS = [
+  { name: 'The Noir',  short: 'NOIR',  spec: 'Matte black · square silhouette', price: '$129', was: '$159', bg: '#16130f',
+    desc: 'A timeless square frame cut from matte black Italian acetate — sharp, versatile and made to be worn every day.' },
+  { name: 'The Amber', short: 'AMBER', spec: 'Tortoiseshell · gold hinges', price: '$139', was: '$169', bg: '#2a1a11',
+    desc: 'Warm tortoiseshell acetate with gold hinges and a softened round shape — a relaxed, classic look that flatters most faces.' },
+  { name: 'The Aurum', short: 'AURUM', spec: 'Gold metal · gradient lens', price: '$149', was: '$189', bg: '#241d0d',
+    desc: 'A lightweight gold-metal aviator with a sunset gradient lens — a statement pair for golden-hour moments.' },
+];
+
+const collSection = document.querySelector('.coll');
+const figs = [...document.querySelectorAll('.coll-fig')];
+if (collSection && figs.length) {
+  const stage   = document.getElementById('collStage');
+  const ghost   = document.getElementById('collGhost');
+  const info    = document.getElementById('collInfo');
+  const elName  = document.getElementById('collName');
+  const elSpec  = document.getElementById('collSpec');
+  const elDesc  = document.getElementById('collDesc');
+  const elPrice = document.getElementById('collPrice');
+  const elCount = document.getElementById('collCount');
+  const N = PRODUCTS.length;
+  let active = -1;
+
+  const render = (i, withAnim) => {
+    if (i === active) return;
+    active = i;
+    const left = (i + N - 1) % N, right = (i + 1) % N;
+    figs.forEach((f) => f.classList.remove('is-center', 'is-left', 'is-right'));
+    figs[i].classList.add('is-center');
+    figs[left].classList.add('is-left');
+    figs[right].classList.add('is-right');
+
+    const p = PRODUCTS[i];
+    stage.style.backgroundColor = p.bg;
+    elCount.textContent = String(i + 1).padStart(2, '0');
+    ghost.textContent = p.short;
+    elName.textContent = p.name;
+    elSpec.textContent = p.spec;
+    elDesc.textContent = p.desc;
+    elPrice.innerHTML = `${p.price} <small>${p.was}</small>`;
+
+    if (withAnim && !reduce) {
+      animate(ghost, { opacity: [0, 1], scale: [1.05, 1] }, { duration: 0.6, ease: EASE });
+      animate(info, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, ease: EASE });
+    }
+  };
+  render(0, false);
+
+  if (!reduce) {
+    // pinned scroll position → active product
+    scroll((p) => {
+      render(Math.min(N - 1, Math.max(0, Math.floor(p * N))), true);
+    }, { target: collSection, offset: ['start start', 'end end'] });
+
+    // arrows / keyboard jump the scroll to a product's band
+    const gotoIndex = (i) => {
+      i = (i + N) % N;
+      const span = collSection.offsetHeight - innerHeight;
+      const y = collSection.offsetTop + ((i + 0.5) / N) * span;
+      if (lenis) lenis.scrollTo(y); else window.scrollTo({ top: y, behavior: 'smooth' });
+    };
+    document.getElementById('collNext').addEventListener('click', () => gotoIndex(active + 1));
+    document.getElementById('collPrev').addEventListener('click', () => gotoIndex(active - 1));
+    addEventListener('keydown', (e) => {
+      const r = collSection.getBoundingClientRect();
+      if (r.top > innerHeight * 0.5 || r.bottom < innerHeight * 0.5) return;   // only when centred
+      if (e.key === 'ArrowRight') gotoIndex(active + 1);
+      if (e.key === 'ArrowLeft') gotoIndex(active - 1);
+    });
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /*  Parallax (scroll-linked)                                           */
 /* ------------------------------------------------------------------ */
 if (!reduce) {

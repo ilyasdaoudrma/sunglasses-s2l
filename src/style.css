@@ -279,6 +279,83 @@ header.scrolled{border-bottom:1px solid var(--line)}
   .intro-copy{top:12%}
   .intro-reveal{transform:translate(-50%,-46%)}
 }
+
+/* ---------- collection: pinned coverflow carousel ---------- */
+.coll{position:relative;height:320vh;background:var(--cream)}     /* scroll track */
+.coll-stage{position:sticky;top:0;height:100vh;overflow:hidden;
+  background:#16130f;transition:background-color .65s cubic-bezier(.4,0,.2,1)}
+.coll-eyebrow{position:absolute;top:clamp(86px,13vh,120px);left:clamp(20px,6vw,90px);z-index:30;color:var(--gold-deep)}
+/* giant ghost product name behind the figures */
+.coll-ghost{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);z-index:1;
+  font-family:'Cormorant',serif;font-weight:700;font-size:clamp(84px,25vw,360px);line-height:1;
+  color:rgba(237,231,220,.07);text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap;
+  pointer-events:none;user-select:none;will-change:opacity,transform}
+
+/* figures (panels) */
+.coll-carousel{position:absolute;inset:0;z-index:3}
+.coll-fig{position:absolute;top:45%;left:50%;width:clamp(230px,29vw,400px);aspect-ratio:4/5;
+  border-radius:18px;overflow:hidden;border:1px solid var(--line);opacity:0;
+  transform:translate(-50%,-50%) scale(1);box-shadow:0 50px 90px -34px rgba(0,0,0,.85);
+  transition:transform .65s cubic-bezier(.4,0,.2,1),filter .65s cubic-bezier(.4,0,.2,1),
+    opacity .65s cubic-bezier(.4,0,.2,1),left .65s cubic-bezier(.4,0,.2,1);
+  will-change:transform,filter,opacity,left}
+.coll-fig img{width:100%;height:100%;object-fit:cover;display:block}
+.coll-fig .coll-badge{position:absolute;top:14px;left:14px;z-index:2;background:var(--glass);
+  backdrop-filter:blur(8px);border:1px solid var(--line);padding:6px 13px;border-radius:100px;
+  font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);font-weight:600;
+  opacity:0;transition:opacity .4s ease .15s}
+.coll-fig.is-center{left:50%;transform:translate(-50%,-50%) scale(1.16);opacity:1;filter:none;z-index:20}
+.coll-fig.is-center .coll-badge{opacity:1}
+.coll-fig.is-left{left:18%;transform:translate(-50%,-50%) scale(.62);opacity:.4;filter:blur(3px);z-index:10}
+.coll-fig.is-right{left:82%;transform:translate(-50%,-50%) scale(.62);opacity:.4;filter:blur(3px);z-index:10}
+
+/* readability scrim — sits above the dim side panels but below the centre
+   panel, so the bottom-left copy and bottom-right nav always read clearly */
+.coll-veil{position:absolute;inset:0;z-index:15;pointer-events:none;background:
+  linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.45) 16%, transparent 44%)}
+
+/* info, bottom-left */
+.coll-info{position:absolute;left:clamp(20px,6vw,90px);bottom:clamp(30px,7vh,68px);z-index:30;
+  max-width:clamp(300px,38vw,440px);will-change:opacity,transform}
+.coll-info .stars{margin-bottom:14px}
+.coll-info h3{font-size:clamp(2.2rem,4vw,3rem);color:var(--ink);line-height:1;margin-bottom:8px;
+  text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.coll-spec{color:var(--gold-deep);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:600;margin-bottom:14px}
+.coll-desc{color:#d8d1c4;font-size:.95rem;line-height:1.65;margin-bottom:20px;max-width:420px;
+  text-shadow:0 2px 22px rgba(0,0,0,.7)}
+.coll-info .price{font-size:1.9rem;text-shadow:0 2px 26px rgba(0,0,0,.6)}
+
+/* nav, bottom-right */
+.coll-nav{position:absolute;right:clamp(20px,5vw,60px);bottom:clamp(30px,8vh,76px);z-index:30;
+  display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.coll-count{font-size:.8rem;letter-spacing:.12em;color:var(--stone)}
+.coll-count b{color:var(--ink);font-weight:700}
+.coll-arrows{display:flex;gap:12px}
+.coll-arrow{width:clamp(48px,6vw,62px);height:clamp(48px,6vw,62px);border-radius:50%;
+  border:1.5px solid rgba(237,231,220,.45);background:transparent;color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;transition:transform .15s,background-color .15s,border-color .15s}
+.coll-arrow:hover{transform:scale(1.08);background:rgba(237,231,220,.12);border-color:rgba(237,231,220,.8)}
+.coll-arrow svg{width:24px;height:24px}
+
+/* reduced-motion / fallback: simple row, no pin */
+@media(prefers-reduced-motion:reduce){
+  .coll{height:auto;padding:90px 0}
+  .coll-stage{position:static;height:auto;display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:60px 24px}
+  .coll-ghost,.coll-nav,.coll-eyebrow{display:none}
+  .coll-carousel{position:static;display:contents}
+  .coll-fig{position:static;transform:none;opacity:1;filter:none;width:clamp(220px,30vw,320px)}
+  .coll-fig .coll-badge{opacity:1}
+  .coll-info{position:static;max-width:none;text-align:center;margin-top:20px;width:100%}
+}
+@media(max-width:760px){
+  .coll{height:300vh}
+  .coll-fig{width:clamp(190px,56vw,260px)}
+  .coll-fig.is-left{left:8%}.coll-fig.is-right{left:92%}
+  .coll-info{bottom:clamp(22px,9vh,60px);max-width:min(78vw,360px)}
+  .coll-desc{font-size:.84rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .coll-veil{background:linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.5) 22%, transparent 52%)}
+}
 .mobile-menu a{font-family:'Cormorant',serif;font-size:2rem;color:var(--ink)}
 
 @media (prefers-reduced-motion:reduce){
